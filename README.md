@@ -41,16 +41,51 @@ cd server && npm run dev
 cd client && npm run dev
 ```
 
-## 7. Screenshots / Demo
-*(Add 2-3 screenshots of your running dashboard here before submitting.)*
+## 7. Screenshots
 
-## 8. AI Development Experience (Code0)
-*(Write 3-4 sentences describing your honest experience using Code0 inside VS Code.)*
+### OpsPulse Application
+- **Dashboard & Live KPI Tracking**
+  ![OpsPulse Dashboard](screenshots/dashboard.png)
+- **Incident Status Dropdown**
+  ![OpsPulse Status Dropdown](screenshots/status-dropdown.png)
 
-## 9. Specific Tasks Using Code0 (3-5 Activities)
-1. **Task:** Explaining project structure / API routes - *How Code0 helped:* ... | *What I independently verified:* ... | *Outcome:* ...
-2. **Task:** Tracing frontend-to-backend data flow (`api.js` -> `incidents.js`) - *How Code0 helped:* ... | *What I independently verified:* ... | *Outcome:* ...
-3. **Task:** Reviewing validation/error handling in `Incident.js` & `incidents.js` - *How Code0 helped:* ... | *What I independently verified:* ... | *Outcome:* ...
+### CodeZero (`frigga.code0`) Exploration
+- **Architecture Diagram & Overview (Chat)**
+  ![CodeZero Chat Architecture](screenshots/codezero-chat-arch.png)
+- **Data Flow & Error Contract Analysis (Chat)**
+  ![CodeZero Chat Data Flow](screenshots/codezero-chat-flow.png)
+- **Module Dependency Graph**
+  ![CodeZero Graph](screenshots/codezero-graph.png)
+- **Functions & Feature Mapping**
+  ![CodeZero Functions](screenshots/codezero-functions.png)
+- **Git Tree History**
+  ![CodeZero Git Tree](screenshots/codezero-gittree.png)
+
+---
+
+## 8. CodeZero (`frigga.code0`) Evaluation & Tasks
+
+- **Extension Tested:** `frigga.code0` (CodeZero AI IDE v2.3.5) inside VS Code on Windows
+- **Repository Indexed:** `https://github.com/RoshaniBKamble/opspulse` (`main`, commit `c5a7829`)
+
+### Tasks Run
+1. **Architecture & API Mapping (Chat):** Asked CodeZero to explain the architecture of `opspulse` and how `client/src/App.jsx` communicates with `server/routes/incidents.js`.
+   - *Result:* Produced a clear MERN architecture diagram, traced `deleteIncident(id)` → `DELETE /api/incidents/:id` → `router.delete('/:id')`, mapped the `useEffect([filters])` + `Promise.all` reactive fetching pattern, and documented the shared `{ error: "message" }` contract.
+2. **Codebase Visualization (`Graph` & `Functions`):** Explored the `server` → `routes` → `models` module dependency graph and confirmed CodeZero detected 2 features (`client` with 6 files and `server` with 3 files / 6 routes).
+3. **Repository History (`Git Tree`):** Verified local `main` and remote `origin/main` tracking commit `c5a7829` directly inside VS Code.
+
+---
+
+## 9. Honest Feedback & Observations
+
+### What Worked Well
+- **Accurate cross-file reasoning:** CodeZero caught a real performance tradeoff in `/api/incidents/stats` (loading the full collection to count in JavaScript instead of using a MongoDB `$group` aggregation pipeline).
+- **Unified VS Code workspace:** Having `Git Tree`, `Chat`, `Functions`, `Tasks`, and `Graph` in one panel kept everything accessible without switching windows.
+
+### Friction Points / Suggestions for Improvement
+- **Local-only repos aren't supported for indexing:** Adding a newly initialized local folder gave *"This repository has no remote, so it cannot join your team's..."* before pushing to GitHub.
+- **Extra onboarding step for Chat:** After signing in with Frigga, Chat failed with *"OpenRouter is not connected"* until running `CodeZero: Connect OpenRouter` from the Command Palette and authorizing it in the browser. A guided first-run wizard would make onboarding much smoother.
+
 
 ## Known Limitations
 - No authentication/RBAC yet (single-team workspace).
